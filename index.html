@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assign Values with DOM</title>
+</head>
+<body>
+  <h1>DOM Value Assignment (Internal Script)</h1>
+
+  <div>
+    <label for="username">Username:</label>
+    <input id="username" type="text" value="" />
+  </div>
+
+  <div>
+    <label for="email">Email:</label>
+    <input id="email" type="email" value="" />
+  </div>
+
+  <div>
+    <p id="message">Waiting for button click...</p>
+  </div>
+
+  <button id="assignBtn">Assign values</button>
+
+  <script>
+    // 1) Reference DOM elements
+    const usernameInput = document.getElementById('username');
+    const emailInput = document.getElementById('email');
+    const messagePara = document.getElementById('message');
+    const assignBtn = document.getElementById('assignBtn');
+
+    // 2) Set initial values programmatically on load
+    usernameInput.value = 'student001';
+    emailInput.value = 'student001@example.com';
+
+    // 3) Update values on button click
+    assignBtn.addEventListener('click', function () {
+      usernameInput.value = 'afterclass';
+      emailInput.value = 'afterclass@example.com';
+
+      messagePara.textContent = 'Values assigned successfully!';
+    });
+
+    // 4) Read values using JS from DOM
+    function readAndLogValues() {
+      console.log('username:', usernameInput.value);
+      console.log('email:', emailInput.value);
+    }
+
+    // log initial state
+    readAndLogValues();
+
+    // optional: log changes after 2 seconds
+    setTimeout(readAndLogValues, 2000);
+  </script>
+</body>
+</html>
